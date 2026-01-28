@@ -1,0 +1,100 @@
+/* 🌿 Modern SmartSpend Feature Card Design */
+
+.feature-card {
+  background: linear-gradient(145deg, #ffffff, #f7f7f7);
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all 0.35s ease;
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card img {
+  width: 70px;
+  height: 70px;
+  margin-bottom: 1.2rem;
+  transition: transform 0.4s ease;
+}
+
+.feature-card h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #2b8a3e;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.3px;
+}
+
+.feature-card p {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* ✨ Hover & Focus Effects */
+.feature-card:hover {
+  transform: translateY(-8px);
+  background: linear-gradient(145deg, #f8fff9, #ffffff);
+  box-shadow: 0 10px 25px rgba(43, 138, 62, 0.15);
+  border-color: rgba(43, 138, 62, 0.25);
+}
+
+.feature-card:hover img {
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* 🌈 Active Click Effect */
+.feature-card:active {
+  transform: scale(0.97);
+  box-shadow: 0 4px 10px rgba(43, 138, 62, 0.2);
+}
+
+/* 💡 Subtle Accent Glow (using ::before) */
+.feature-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at top right,
+    rgba(43, 138, 62, 0.08),
+    transparent 70%
+  );
+  z-index: 0;
+  transition: opacity 0.4s ease;
+  opacity: 0;
+}
+
+.feature-card:hover::before {
+  opacity: 1;
+}
+
+/* 🖱️ Accessibility Focus (Tab key) */
+.feature-card:focus {
+  outline: 3px solid #2b8a3e;
+  outline-offset: 6px;
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+  .feature-card {
+    padding: 1.5rem 1rem;
+  }
+  .feature-card img {
+    width: 60px;
+    height: 60px;
+  }
+  .feature-card h3 {
+    font-size: 1.15rem;
+  }
+  .feature-card p {
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,26 @@
+/* Fade Animation */
+.reports-page {
+  animation: fadeIn 0.35s ease-in-out;
+}
+
+/* Smooth Cards Animation */
+.reports-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.reports-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0px 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* Animation Keyframe */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

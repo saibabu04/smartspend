@@ -1,75 +1,62 @@
-const express = require('express');
+const express = require("express");
+const cors = require("cors");
+require("dotenv").config();
 
-const cors = require('cors');
+const connectDB = require("./config/db");
 
-const dotenv = require('dotenv');
-
-
-
-// Load environment variables (like PORT)
-
-dotenv.config();
-
-
+const expensesRouter = require("./routes/expenses");
+const budgetsRouter = require("./routes/budgets");
+const goalsRouter = require("./routes/goals");
+const analyticsRouter = require("./routes/analytics");
+const reportsRouter = require("./routes/reports");
 
 const app = express();
 
-// We'll run the backend on port 5000
+// ✅ Connect to MongoDB
+connectDB();
 
-const PORT = process.env.PORT || 5000;
+// ✅ Allow your frontend domain (and localhost for testing)
+app.use(
+  cors({
+    origin: [
+      "https://smartspend-app.onrender.com", // deployed frontend (Render)
+      "http://localhost:3000", // local development
+    ],
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true,
+  })
+);
 
-
-
-// --- Middleware Setup ---
-
-// 1. CORS: Allows your React app on port 3000 to send requests to this server.
-
-app.use(cors({ origin: 'http://localhost:3000' }));
-
-// 2. Body Parser: Allows Express to read JSON data sent in requests.
-
+// ✅ Parse incoming JSON requests
 app.use(express.json());
 
-
-
-// --- Test Route ---
-
-// Hitting 'http://localhost:5000/' will show this message
-
-app.get('/', (req, res) => {
-
-    res.status(200).json({
-
-        message: 'SmartSpend Backend API operational.'
-
-    });
-
+// ✅ Health check
+app.get("/", (req, res) => {
+  res.send("✅ SmartSpend backend is running successfully!");
 });
 
+// ✅ API routes
+app.use("/api/expenses", expensesRouter);
+app.use("/api/budgets", budgetsRouter);
+app.use("/api/goals", goalsRouter);
+app.use("/api/analytics", analyticsRouter);
+app.use("/api/reports", reportsRouter);
 
-
-// Example API Endpoint (For the React Frontend to consume)
-
-// React will call '/api/test-data' and the proxy directs it here.
-
-app.get('/api/test-data', (req, res) => {
-
-    res.status(200).json({
-
-        status: 'OK',
-
-        data: { value: 42, source: 'Node.js Backend' }
-
-    });
-
+// ✅ Not found handler
+app.use((req, res, next) => {
+  res.status(404).json({ error: "Not found" });
 });
 
+// ✅ Global error handler
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({ error: "Internal server error" });
+});
 
+// ✅ Use Render's dynamic port
+const PORT = process.env.PORT || 5000;
 
-// --- Start Server ---
-
+// ✅ Start server
 app.listen(PORT, () => {
-
-    console.log(`Server is listening on port ${PORT}`);
-
+  console.log(`🚀 Server running on port ${PORT}`);
 });

@@ -1,0 +1,35 @@
+/* Page fade-in animation */
+.budgeting-page {
+  animation: fadeIn 0.35s ease-in-out;
+}
+
+/* Smooth hover effects for all cards */
+.budget-card {
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.budget-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Button animations */
+.set-budget-btn {
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.set-budget-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Fade animation keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
